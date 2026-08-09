@@ -46,6 +46,10 @@ Also relevant at McMaster: the **Watershed Hydrology Group** (https://science.mc
 - HCA contact page: https://conservationhamilton.ca/contact/
 - Note: Ontario announced conservation authority consolidation plans; confirm HCA's structure at time of outreach.
 
+**HCA is not the only authority.** The amalgamated City of Hamilton spans **three** conservation authorities — HCA over the core and Red Hill/Spencer watersheds, **Conservation Halton** over the Waterdown/Grindstone side, and the **Grand River Conservation Authority** over the western upper-watershed area. Each holds its own floodplain mapping and hydraulic models, so complete city coverage means three separate data requests. Approach the Water Resources / Engineering leads at Conservation Halton (https://www.conservationhalton.ca) and GRCA (https://www.grandriver.ca) alongside HCA.
+
+Separately, the **City of Hamilton (Hamilton Water / Corporate Asset Management)** holds the stormwater and drainage models that represent Hamilton's *urban* flood peril — the 2009 and 2012 basement-flooding storms, not riverine overflow. Conservation authority mapping does not cover this, and it is the highest-value data request in the study. See §1.14 and §4.2 of [Data Sources.md](./Data%20Sources.md).
+
 ### Industry & Professional Bodies
 
 | Person | Role | Relevance |

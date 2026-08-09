@@ -10,6 +10,12 @@ Each entry is evaluated on **access/cost**, **coverage**, **relevance**, **stren
 
 > **Guiding principle for a student competition:** Build on **free and open sources first** (government, regulator, academic, open-source). Treat **paid** commercial data (MPAC bulk data, CatIQ, MSA, vendor catastrophe models) as benchmarks that practitioners rely on but that students usually cannot license — and use their free public reports where available.
 
+## Two views of the same catalogue
+
+The document is organised **by case-study part** (Parts 1–3 below), which follows the competition brief. [Part 4](#part-4-modelling-view--data-requirements-register) re-cuts the *same* sources **by catastrophe-model module** — geography, hazard, exposure, vulnerability, frequency/event, and financial parameters — and adds an **access tier** and an **actuarial leverage** grade to each, so a team can see which acquisitions actually move the financial answer and which are optional. Use Parts 1–3 to find and evaluate a source; use Part 4 to decide what to chase first and what a neighbourhood-level model can deliver without restricted data.
+
+> **Terminology:** the Case Study Instructions say **EAL** (expected annual loss); the catastrophe-modelling literature and Part 4 below say **AAL** (average annual loss). They are the same quantity — the probability-weighted mean annual loss, i.e. the integral under the exceedance-probability curve.
+
 ---
 
 # Part 1: Topology and Physics of Flooding
@@ -30,6 +36,9 @@ Each entry is evaluated on **access/cost**, **coverage**, **relevance**, **stren
 | 1.10 | City of Hamilton Open Data | Stormwater / zoning | Free / open | **High** |
 | 1.11 | Ontario GeoHub (LIO / GEO) | Provincial GIS | Free / open | **High** |
 | 1.12 | CanSIS — Soil Landscapes of Canada | Soil / permeability | Free | Medium |
+| 1.13 | Conservation Halton + Grand River CA | Watershed / floodplain | Free / request | **High** |
+| 1.14 | City of Hamilton — Flooding & Drainage Master Servicing Study + stormwater models | Pluvial / urban drainage | Free (reports); request (models) | **High** |
+| 1.15 | Neighbourhood & census boundary files | Aggregation geography | Free / open | **High** |
 
 ### 1.1 NRCan CanElevation Series — HRDEM & MRDEM — *(CDEM named in instructions)*
 - **Access / Cost:** **Free / open data** (Open Government Licence). Via the Open Government Portal and FTP (GeoTIFF).
@@ -127,6 +136,30 @@ Each entry is evaluated on **access/cost**, **coverage**, **relevance**, **stren
 - **Limitations:** Coarse 1:1M scale — supplement with local/urban soil surveys.
 - **Link:** https://sis.agr.gc.ca/cansis/
 
+### 1.13 Conservation Halton & Grand River Conservation Authority
+- **Access / Cost:** **Free / open** for regulatory extents and general watershed layers; underlying hydraulic model outputs (multi-return-period water-surface elevations, cross-sections) generally by **request**, sometimes under a data-sharing agreement.
+- **Coverage:** The amalgamated City of Hamilton is **not** wholly within Hamilton Conservation Authority. Conservation Halton covers the eastern/Waterdown–Grindstone side; the Grand River Conservation Authority covers the western upper-watershed portion around Sheffield/Rockton. Each authority holds its own floodplain mapping and hydraulic models.
+- **Relevance:** Determines **which authority to approach for which neighbourhood**. A model built only on HCA data (1.8) will have holes in Hamilton's east and west edges.
+- **Strengths:** Free regulatory extents; authoritative and locally calibrated within each jurisdiction.
+- **Limitations:** Three authorities means three mapping vintages, datums, and modelling conventions to reconcile before the depth grids are comparable across the city.
+- **Links:** https://www.conservationhalton.ca · https://www.grandriver.ca · https://geohub.lio.gov.on.ca (CA jurisdiction boundaries)
+
+### 1.14 City of Hamilton — Flooding & Drainage Master Servicing Study and Stormwater Models
+- **Access / Cost:** **Free** study reports and public summaries; the underlying calibrated **stormwater/drainage models** (e.g. PCSWMM/dual-drainage networks) require a **request or data-sharing agreement** with the City.
+- **Coverage:** City-wide flooding and drainage master servicing work, sewer-shed capacity assessments, basement-flooding remediation areas, and the Protective Plumbing (3P) rebate program footprint.
+- **Relevance:** **Hamilton's most damaging floods have been urban/pluvial, not riverine** — the 26 July 2009 storm dropped well over 100 mm in three hours over the Red Hill Creek watershed (one gauge recorded 91 mm in a single hour) and the 22 July 2012 storm produced widespread basement flooding. Conservation-authority riverine floodplain mapping does **not** capture sewer-backup or overland urban flooding, so a model built on CA maps alone will systematically understate Hamilton loss. This is the single most important local nuance in the whole catalogue.
+- **Strengths:** The only source that represents the peril actually driving Hamilton claims; ties directly to the sewer-backup/overland-water endorsements priced in Part 3.
+- **Limitations:** Model files are not open data; some sewer-asset detail is withheld. Absent a City agreement, proxy pluvial hazard from HRDEM-derived depressions/flow accumulation (1.1) plus IDF design storms (1.6–1.7), and state the approximation.
+- **Links:** https://www.hamilton.ca/city-council/plans-strategies/master-plans-studies/flooding-and-drainage-master-servicing-study · https://www.hamilton.ca/home-neighbourhood/home-property/basement-flooding
+
+### 1.15 Neighbourhood & Census Boundary Files — the aggregation frame
+- **Access / Cost:** **Free / open.**
+- **Coverage:** City of Hamilton neighbourhood boundaries (100+ planning units) via open.hamilton.ca; Statistics Canada cartographic boundary files for dissemination areas (DA), census tracts (CT), and census subdivisions.
+- **Relevance:** Defines the polygons every EP curve, AAL figure, and premium is reported against, and provides the join key between the loss model and census income/tenure data used for affordability and subsidy analysis. Deciding this frame early avoids re-aggregating results later.
+- **Strengths:** Free, stable, authoritative, and directly joinable to StatCan demographics (2.8, 3.11).
+- **Limitations:** 100+ neighbourhoods is more granularity than the hazard data can support — cluster to a manageable set of flood-exposed zones. Neighbourhood boundaries do not nest cleanly inside census geography, so plan an area-weighted or footprint-weighted crosswalk.
+- **Links:** https://open.hamilton.ca · https://www.statcan.gc.ca/en/geography
+
 ---
 
 # Part 2: Damage to Buildings and Infrastructure
@@ -145,6 +178,9 @@ Each entry is evaluated on **access/cost**, **coverage**, **relevance**, **stren
 | 2.8 | Statistics Canada | Building age/type by census | Free | **High** |
 | 2.9 | City of Hamilton + Ontario GeoHub | Critical infrastructure | Free / open | **High** |
 | 2.10 | Public Safety Canada | Critical infrastructure / hazards | Free | Medium |
+| 2.11 | NRCan/PSC Canadian flood vulnerability functions (2017) | Depth-damage curves (Canadian) | Free | **High** |
+| 2.12 | Ontario residential depth-damage curves + probabilistic curve literature | Depth-damage curves (regional/uncertainty) | Free | Medium |
+| 2.13 | Contents-value ratios (derived convention) | Contents exposure | Free (derived) | Medium |
 
 ### 2.1 MPAC (Municipal Property Assessment Corporation) — *named in instructions*
 - **Access / Cost:** **Tiered.** Property owners view their own (and limited other) data **free** via *AboutMyProperty*; municipalities/appellants get reports free in specific contexts; **bulk/third-party assessment data is paid** under MPAC's data-release guidelines.
@@ -226,6 +262,29 @@ Each entry is evaluated on **access/cost**, **coverage**, **relevance**, **stren
 - **Limitations:** High-level; not asset-level for Hamilton.
 - **Link:** https://www.publicsafety.gc.ca
 
+### 2.11 NRCan / Public Safety Canada — *Canadian Guidelines and Database of Flood Vulnerability Functions* (2017)
+- **Access / Cost:** **Free** (published via the Hazus-Canada program).
+- **Coverage:** The Canadian standard library of flood **depth-damage functions** — separate structure and contents curves by occupancy class, with documented derivation and guidance on selection and application.
+- **Relevance:** This is the **default vulnerability module** for a Canadian flood loss model and should be preferred over raw US HAZUS curves (2.4). Using it removes the "your damage functions are American" objection that otherwise undermines every downstream AAL and premium figure.
+- **Strengths:** Free, Canadian, purpose-built to pair with Hazus-Canada inventory schemas, methodologically documented.
+- **Limitations:** National in scope — not Hamilton-calibrated; basement-specific and sewer-backup damage remains weakly represented relative to how much of Hamilton's loss it drives (see 1.14).
+- **Links:** https://www.publicsafety.gc.ca · NRCan flood mapping guidelines series (https://natural-resources.canada.ca/science-data/science-research/natural-hazards/federal-flood-mapping-guidelines)
+
+### 2.12 Ontario Residential Depth-Damage Curves & Probabilistic Curve Literature
+- **Access / Cost:** **Free.**
+- **Coverage:** *Development of Flood Depth-Damage Curves for Residential Homes in Ontario* (Environment Canada / Ontario Ministry of Natural Resources, **1985**) — the classic Ontario-specific residential curve set; plus peer-reviewed **probabilistic depth-damage curves** (e.g. Nature Hazards / southern-Ontario studies) that express damage as a distribution rather than a point estimate.
+- **Relevance:** The Ontario curves give a regional cross-check on the national functions (2.11); the probabilistic curves let a team carry **vulnerability uncertainty through to the EP tail** instead of treating the damage ratio as known — which materially widens the 1-in-100/1-in-250 loss estimates that drive capital and coverage-limit discussion.
+- **Strengths:** Free; regionally and methodologically closer to Hamilton than US defaults; supports honest uncertainty bands.
+- **Limitations:** The Ontario curve set is **1985-vintage** — building stock, finishes, and contents values have changed substantially; re-base to current costs rather than using its dollar values directly.
+- **Link:** https://link.springer.com/article/10.1007/s11069-019-03622-3
+
+### 2.13 Contents Value — Derived Ratio Convention
+- **Access / Cost:** **Free (derived assumption, not a dataset).**
+- **Coverage:** Contents value expressed as a percentage of structure replacement cost by occupancy — the Hazus convention is roughly **50% residential, 100% commercial, 150% industrial**.
+- **Relevance:** Contents are a large share of flood loss (and in basement flooding often the *dominant* share), but no Canadian contents-value dataset exists at building level. The ratio convention is the standard workaround and requires only the occupancy classification already needed for vulnerability curve selection.
+- **Strengths:** No acquisition needed; transparent and easily sensitivity-tested.
+- **Limitations:** A blunt assumption — document it explicitly and run it as a sensitivity, since AAL scales linearly with it.
+
 ---
 
 # Part 3: Financial Impact and Insurance Coverage
@@ -254,12 +313,13 @@ Part 3 asks teams to estimate expected annual losses (EAL), price flood insuranc
 | 3.16 | NRCan flood mapping / Flood Risk Finder | Hazard exposure | Free / open | **High** |
 | 3.17 | CIA / SOA / CAS actuarial research | Methodology | Free | **High** |
 | 3.18 | Actuaries Climate Index / ACRI | Climate-loss index | Free | Medium |
+| 3.19 | Task Force *Adapting to Rising Flood Risk* (2022) + Bank of Canada SDP 2023-33 | National AAL benchmarks | Free | **High** |
 
 ## 3A. Insurance Industry Loss & Exposure Data
 
 ### 3.1 Insurance Bureau of Canada (IBC) — *named in instructions*
 - **Access / Cost:** **Free** public reports/news; granular industry loss/exposure data is **members-only**.
-- **Coverage:** Annual catastrophe insured-loss totals, flood commentary, exposure estimates (~1.5M high-risk homes; 80% of cities partly on floodplains), and the influential 2022 *Adapting to Rising Flood Risk* report.
+- **Coverage:** Annual catastrophe insured-loss totals, flood commentary, and exposure estimates (~1.5M high-risk homes; 80% of cities partly on floodplains). IBC was a participant in the federal Task Force whose 2022 *Adapting to Rising Flood Risk* report is catalogued at **3.19** (the report itself is a Public Safety Canada publication, not an IBC one).
 - **Relevance:** Anchors industry loss magnitudes and frames the national flood-program and affordability/uptake debate.
 - **Strengths:** Authoritative, Canada-specific, free headlines, flood-policy focus.
 - **Limitations:** No public micro-data; aggregate, not Hamilton-specific.
@@ -413,25 +473,160 @@ Part 3 asks teams to estimate expected annual losses (EAL), price flood insuranc
 - **Limitations:** Coarse regional resolution — a trend indicator, not Hamilton-specific pricing.
 - **Link:** https://actuariesclimateindex.org/data/
 
+### 3.19 National AAL Benchmarks — Task Force on Flood Insurance and Relocation (2022) & Bank of Canada SDP 2023-33
+- **Access / Cost:** **Free** (both full reports public).
+- **Coverage:**
+  - *Adapting to Rising Flood Risk: An Analysis of Insurance Solutions for Canada* (Canada's Task Force on Flood Insurance and Relocation, published through Public Safety Canada, August 2022) — the analytical basis for Canada's national flood insurance program: residual-risk sizing, subsidy and premium-cap design, high-risk household counts, relocation options.
+  - Bank of Canada **Staff Discussion Paper 2023-33**, *Climate-Related Flood Risk to Residential Lending Portfolios in Canada* (December 2023) — an address-level national flood loss study finding roughly **$3 billion per year** in expected structural and contents damages, with about **90% of damage concentrated in ~10% of residential properties**.
+- **Relevance:** Two things at once. First, a **methodological precedent** — SDP 2023-33 builds AAL from hazard × exposure × vulnerability at address level, the exact chain Part 4 describes, and documents its choices. Second, a **sanity check**: Hamilton is ~2% of Canada's dwellings, so a Hamilton AAL wildly out of line with a ~$3B national figure scaled for local exposure and hazard is a signal to re-check the model. The 90/10 concentration finding is also the empirical backbone of the affordability and cross-subsidy argument — it predicts that Hamilton risk-based premiums will be extremely skewed across neighbourhoods, and a model that produces a flat premium surface has probably lost the hazard signal.
+- **Strengths:** Free, Canadian, recent, peer-reviewed/official, and directly comparable in method to what teams are being asked to build.
+- **Limitations:** National in scope — no Hamilton breakdown; the underlying hazard data (a commercial national flood model) is not itself released, so the figures are benchmarks to compare against, not inputs to reuse.
+- **Links:** https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/dptng-rsng-fld-rsk-2022/index-en.aspx · https://www.bankofcanada.ca/2023/12/staff-discussion-paper-2023-33/
+
+---
+
+# Part 4: Modelling View — Data Requirements Register
+
+Parts 1–3 catalogue sources by case-study section. This part re-cuts the same landscape **by catastrophe-model module**, which is how the data actually enters a loss calculation:
+
+> **hazard** (how deep, how often) × **exposure** (what is at risk and what it is worth) × **vulnerability** (how damage relates to depth), aggregated over a **geography** frame, converted to a loss distribution by a **frequency/event** layer, and turned into premiums by **financial parameters**.
+
+Every actuarial output — AAL, technical premium, PML/TVaR, affordability — falls out of that chain. Two extra columns are added here that Parts 1–3 do not carry:
+
+**Access tier**
+- **Free** — publicly downloadable at no cost.
+- **Request** — a public body holds it and releases it on request, sometimes under a licence, often at no cost.
+- **Agreement** — requires a formal data-sharing agreement (institutional or municipal).
+- **Licence** — commercial product, paid.
+
+**Actuarial leverage** — how directly the layer moves the financial answer: **A** = high, **B** = medium, **C** = low. Use it to triage effort. A team with limited time should secure every A before refining any B.
+
+Cross-references (§) point back to the full evaluation in Parts 1–3.
+
+## 4.1 Geography — the aggregation frame
+
+| Data type | Source | Access | Leverage | Note |
+|---|---|---|---|---|
+| Neighbourhood boundaries | Open Hamilton (§1.15) | Free | B | The polygons each EP curve and premium is reported against. 100+ units — cluster the flood-exposed ones. |
+| Census geography (DA / CT) | StatCan boundary files (§1.15) | Free | B | The join key for the income and tenure data behind affordability and subsidy work. |
+| Conservation authority jurisdictions | HCA, Conservation Halton, GRCA; Ontario GeoHub (§1.13, §1.11) | Free / Request | C | Low leverage on the number, high leverage on *logistics* — it tells you which of three authorities to ask for each area's mapping. |
+
+## 4.2 Hazard — flood depth by return period
+
+**This is the binding dependency.** The model needs **depth at multiple return periods** (10/25/50/100/250/500-year), not a single regulatory flood line. A regulatory extent alone cannot produce an EP curve — it is one point on it, and usually without depths.
+
+| Data type | Source | Access | Leverage | Note |
+|---|---|---|---|---|
+| Regulatory floodplain extents | HCA, Conservation Halton, GRCA (§1.8, §1.13) | Free / Request | B | Extents are commonly public; the multi-return-period model *outputs* behind them usually need a request. |
+| Multi-return-period fluvial depth grids | NRCan FHIMP releases; PSC national flood hazard layer (§3.16) | Free / Agreement | **A** | FHIMP is refreshing Canadian mapping through 2028 — check what Hamilton-area layers have actually been released before assuming a gap. |
+| Multi-return-period fluvial **and pluvial** depth grids | JBA, Fathom, Moody's RMS, Verisk (§3.14) | Licence | **A** | The practical single source for consistent depths across return periods *and* perils; JBA publishes 5 m fluvial/pluvial/surge coverage for Canada. Pluvial coverage is the decisive advantage. |
+| Pluvial / overland-flow modelling | City of Hamilton stormwater and drainage models (§1.14) | Request / Agreement | **A** | Hamilton's damaging floods are urban and basement flooding (2009, 2012). Riverine CA mapping does not capture this. **Do not omit this row.** |
+| DTM / LiDAR / contours | NRCan HRDEM; Open Hamilton; Ontario GeoHub (§1.1, §1.10, §1.11) | Free | **A** | Required to turn an extent into a depth (water-surface elevation − ground elevation) and to derive overland flow paths where no pluvial model is available. |
+| Historical events for calibration | City of Hamilton records; Canadian Disaster Database; CatIQ; IBC (§3.5, §3.2, §3.1) | Free / Request / Licence | B | Sanity-checks modelled losses against what actually happened in 2009 and 2012. |
+
+## 4.3 Exposure — assets at risk and their value
+
+| Data type | Source | Access | Leverage | Note |
+|---|---|---|---|---|
+| Building footprints | Open Hamilton; StatCan ODB; Microsoft footprints (§2.2, §2.3) | Free | B | Count and location of structures per neighbourhood. |
+| Structure value (replacement cost) | MPAC; construction-cost benchmarks; CMHC HMIP (§2.1, §3.12) | Agreement / Licence / Free | **A** | **The most actuarially load-bearing layer — AAL scales one-for-one with it.** Assessed value is a proxy for market value, not rebuild cost; adjust upward and state the factor. |
+| Occupancy / land-use class | Open Hamilton land use; MPAC property codes (§1.10, §2.1) | Free / Agreement | **A** | Selects the vulnerability curve *and* the contents ratio, so it multiplies through the whole chain. |
+| Building attributes (storeys, basement, age, construction) | MPAC; census dwelling data; field/streetview sampling (§2.1, §2.8) | Agreement / Free | **A** | **Basement presence is decisive for the pluvial peril** — it is the difference between a soaked lawn and a $40k claim. |
+| Contents value | Derived ratio by occupancy (§2.13) | Free (derived) | B | An assumption tied to occupancy, not a dataset to acquire. |
+| Demographics (income, tenure, age) | Statistics Canada census; CIMD (§3.11) | Free | A *(subsidy track)* | Drives affordability, take-up and subsidy targeting. Not an input to the loss model itself — it acts on the output. |
+
+## 4.4 Vulnerability — depth-damage functions
+
+| Data type | Source | Access | Leverage | Note |
+|---|---|---|---|---|
+| Canadian flood vulnerability functions | NRCan/PSC 2017 guidelines and database (§2.11) | Free | **A** | The Canadian standard; structure and contents curves by occupancy. Default choice. |
+| Ontario residential curves | Environment Canada / OMNR, 1985 (§2.12) | Free | B | Regional cross-check; re-base the 1985 dollar values. |
+| Hazus-Canada / FEMA library | Hazus-Canada; HAZUS; FAST (§2.4, §2.5) | Free | B | Complementary curve set and a full loss-estimation framework. |
+| Probabilistic curves (uncertainty bands) | Academic literature, southern Ontario (§2.12) | Free | B | Carries vulnerability uncertainty into the EP tail instead of hiding it in a point estimate. |
+
+## 4.5 Frequency / event layer — from scenario losses to a loss distribution
+
+| Data type | Source | Access | Leverage | Note |
+|---|---|---|---|---|
+| Return-period loss table (10/25/50/100/250/500-yr) | **Derived** from §4.2 × §4.3 × §4.4 | Free (derived) | **A** | The workhorse. Sufficient on its own for AAL, technical premium, and tail points. |
+| Stochastic event catalogue | JBA / Fathom / Moody's RMS / Verisk; PSC national model (§3.14) | Licence / Agreement | **A** | Gives a smooth loss distribution and spatially-correlated portfolio aggregation. **Not required** for neighbourhood-level expected loss. |
+| Synthetic / "dummy" event set | Built in-house from the return-period anchors; Oasis LMF (§3.15) | Free (derived) | **A** | Poisson frequency plus a severity fit to the return-period points, with a latent correlation factor. Demonstrates the full portfolio machinery; illustrative, not decision-grade. |
+| AAL benchmark / reference | Task Force 2022; Bank of Canada SDP 2023-33 (§3.19) | Free | B | A citable methodological precedent and an order-of-magnitude check on Hamilton figures. |
+
+## 4.6 Financial / actuarial parameters
+
+| Data type | Source | Access | Leverage | Note |
+|---|---|---|---|---|
+| Take-up, premiums, coverage limits | IBC; public insurer filings; OSFI returns (§3.1, §3.8) | Agreement / Free | A *(pricing & gaps)* | Needed to size the protection gap and compare technical against market premiums. Note that sewer-backup and overland-water are **optional endorsements** in Ontario, so take-up is well below 100% by construction. |
+| Household income / affordability | Statistics Canada; CIMD; CMHC HMIP (§3.11, §3.12) | Free | A *(subsidy track)* | Premium-to-income ratios for subsidy targeting and cross-subsidy analysis. |
+| Expense, risk load, capital cost | Actuarial judgement; CIA/SOA/CAS guidance (§3.17) | Free (assumed) | A *(pricing)* | Turns AAL into a technical premium. Documented assumptions, not a dataset — state them and sensitivity-test them. |
+| Solvency and capital standards | OSFI MCT, B-15, SCSE (§3.8) | Free | A *(capital)* | Converts the EP tail into a capital requirement and a reinsurance need. |
+
+---
+
+## 4.7 What can proceed without the restricted data
+
+The stochastic event catalogue is the most access-restricted item in the register, and it is worth being precise about what it actually gates: a **smooth full loss distribution** and **spatially-correlated portfolio aggregation**. It contributes **nothing** to per-location expected loss. A phased approach therefore delivers most of the actuarial deliverable on free and derivable data alone.
+
+### Phase 1 — Return-period loss table *(free / derivable)*
+
+Combine hazard depth grids × exposure value × vulnerability curves to get loss at each return period, then integrate over exceedance probability. This alone yields:
+
+- **AAL / pure premium** per neighbourhood
+- **Technical premium** = AAL + expenses + risk load + cost of capital
+- **PML and tail points** (1-in-100, 1-in-250) for coverage limits and capital discussion
+- **Mitigation-discount analysis** — re-run with a shifted vulnerability curve or freeboard to price a backwater-valve or downspout-disconnection discount
+- **Relative pricing** across neighbourhoods, which is what the subsidy and affordability questions actually turn on
+
+That covers all three case-study parts at neighbourhood level.
+
+**City-level aggregation without a catalogue.** Treat each return-period footprint as a single **city-wide scenario**, so one event floods multiple neighbourhoods together. This produces a coherent aggregate EP curve at those return periods. It assumes perfect spatial correlation, which is **conservative** — an upper bound on the aggregate tail — and entirely defensible provided the assumption is stated rather than buried.
+
+### Phase 2 — Synthetic event set *(free, optional)*
+
+Build a dummy catalogue: Poisson occurrence plus a severity distribution calibrated so that implied return-period losses reproduce the Phase 1 anchors, with a latent intensity factor to introduce partial rather than perfect correlation. Oasis LMF (§3.15) will run this end-to-end. It demonstrates the full portfolio machinery — smooth loss distribution, VaR/TVaR capital, reinsurance-layer pricing, and a diversification narrative. The **numbers are illustrative**; the method and the *shape* of the conclusions (neighbourhood risk ranking, diversification benefit, where the protection gap sits) are genuine.
+
+### Phase 3 — Real stochastic data *(licence / agreement)*
+
+A licensed vendor catalogue or a Public Safety Canada event set drops into the same slot the synthetic catalogue occupied, upgrading illustrative figures to decision-grade **without re-architecting the model**. Building Phases 1–2 with this substitution in mind is the whole point of the phasing.
+
+---
+
+## 4.8 Summary of binding dependencies
+
+- **Free / derivable (~80–90% of the neighbourhood-level actuarial deliverable):** geography and boundaries, building footprints, DTM/LiDAR, land use, census demographics, Canadian vulnerability functions, the return-period loss table, and a synthetic event set.
+- **Requires request:** conservation authority hydraulic model outputs (three authorities, §1.13); City of Hamilton stormwater and pluvial models (§1.14).
+- **Requires agreement:** MPAC valuation and building attributes (§2.1); Public Safety Canada national hazard and loss datasets; IBC industry data (§3.1).
+- **Requires licence:** consistent multi-return-period depth grids — **especially pluvial** — and full stochastic event catalogues from commercial vendors (§3.14).
+
+**The single most valuable acquisition to pursue is consistent multi-return-period depth grids including pluvial.** It is simultaneously the model's binding physical input and the layer least substitutable with free data. Everything else on the restricted list has a workable free proxy; this one does not. The realistic route for a student team is the City of Hamilton stormwater models (§1.14) via a request, with an HRDEM-derived pluvial proxy as the documented fallback.
+
+**A cheaper second priority is exposure value.** AAL scales one-for-one with it, so an unexamined assessed-value-as-replacement-cost assumption can be the largest single error in the model — larger than most hazard refinements — and it costs nothing but care to address.
+
 ---
 
 # Recommended Data Stack (free-first, by part)
 
-**Part 1 — Physical model:** NRCan HRDEM + ECCC IDF/historical precipitation + ClimateData.ca/IDF_CC (future storms) + Hamilton Conservation Authority floodplains + Lake Ontario levels (IJC/DFO) + City of Hamilton stormwater + CanSIS soils → flood extent/depth/flow.
+**Part 1 — Physical model:** NRCan HRDEM + ECCC IDF/historical precipitation + ClimateData.ca/IDF_CC (future storms) + floodplain mapping from **all three** conservation authorities (HCA, Conservation Halton, GRCA) + Lake Ontario levels (IJC/DFO) + City of Hamilton stormwater and drainage master servicing work (pluvial) + CanSIS soils → flood extent/depth/flow **at multiple return periods**, not a single regulatory line.
 
-**Part 2 — Damage model:** StatCan Open Database of Buildings + MPAC/StatCan attributes + HAZUS-Canada / FAST depth-damage curves + ICLR vulnerability research + City of Hamilton/Ontario GeoHub critical infrastructure, validated against IBC claims trends → repair/replacement losses and high-risk assets.
+**Part 2 — Damage model:** StatCan Open Database of Buildings + MPAC/StatCan attributes (**basement presence and occupancy above all**) + **NRCan/PSC Canadian flood vulnerability functions (2017)** as the primary curve set, with HAZUS-Canada / FAST and the Ontario 1985 curves as cross-checks + contents-value ratios by occupancy + ICLR vulnerability research + City of Hamilton/Ontario GeoHub critical infrastructure, validated against IBC claims trends → repair/replacement losses and high-risk assets.
 
 **Part 3 — Financial/insurance model:**
 1. *Loss history:* Canadian Disaster Database + IBC + Swiss Re sigma (benchmark).
 2. *Exposure/values:* NRCan/HCA flood maps + CMHC HMIP + MPAC.
-3. *Loss engine:* Oasis LMF (Part 1 hazard + Part 2 curves) → PML/TVaR, EP curves.
+3. *Loss engine:* **return-period loss table first** (Part 1 hazard × exposure × Part 2 curves → AAL/EAL and tail points, per §4.7 Phase 1); Oasis LMF with a synthetic event set second (Phase 2) → smooth EP curve, PML/TVaR.
 4. *Climate adjustment:* IPCC/ClimateData.ca + Actuaries Climate Index.
 5. *Pricing:* CIA/SOA/CAS 2018 report → pure premium + loadings.
 6. *Affordability/uptake:* StatCan income/CIMD + CMHC mortgage data.
 7. *Solvency/capital:* OSFI MCT + B-15 + public returns (MSA as paid benchmark).
-8. *Government role:* PBO DFAA projections + National Flood Insurance Program design + IBC advocacy.
+8. *Government role:* PBO DFAA projections + Task Force *Adapting to Rising Flood Risk* (2022) + National Flood Insurance Program design + IBC advocacy.
+9. *Benchmarking:* Bank of Canada SDP 2023-33 and the Task Force report as order-of-magnitude checks on Hamilton AAL and on how skewed the premium surface should look.
 
 **Paid sources to know but not rely on:** MPAC bulk data, CatIQ, MSA Research, and commercial cat models (RMS, Verisk, JBA, Fathom, KatRisk) are the practitioner standard; reference their existence and published outputs even where full licensing is out of reach.
+
+## Sequencing note
+
+The register in Part 4 argues that a team should not treat data acquisition as a prerequisite to modelling. Build the **Phase 1 return-period loss table** from free data immediately — it produces AAL, technical premium, tail points, mitigation discounts, and relative neighbourhood pricing, which is the bulk of the actuarial deliverable — and pursue the two restricted acquisitions (City pluvial models, MPAC attributes) **in parallel**, dropping them in as they arrive. Teams that wait on a data agreement before starting tend to produce a data-request letter instead of a model.
 
 ---
 
