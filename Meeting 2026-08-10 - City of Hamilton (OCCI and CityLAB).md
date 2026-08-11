@@ -189,6 +189,7 @@ We would rather be useful than tidy. Hamilton's adaptation plan names several pr
 
 **Project documents**
 - [Case Study Instructions](./Case%20Study%20Instructions.md) — the three-part structure
+- [OCCI Briefing — Data Sources for Flood Risk](./OCCI%20Briefing%20-%20Data%20Sources%20for%20Flood%20Risk.md) — the follow-up briefing sent to the City, mapping data holdings to the V2 challenge questions and the Adaptation Plan
 - [Data Sources](./Data%20Sources.md) — full catalogue; §1.14 and §4.2 cover the City-held pluvial models, §4.7–4.8 the free-data fallback path
 - [Stakeholders and Contacts](./Stakeholders%20and%20Contacts.md) — wider partner map
 
