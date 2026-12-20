@@ -1,5 +1,7 @@
 
 # Case Study Instructions
+
+> **Background document, August 2026.** CARE is no longer a case competition. For the current projects, start with the [README](./README.md).
 CARE 2027: **Flood Risk Assessment in Hamilton, Ontario**
 
 ### Overview
