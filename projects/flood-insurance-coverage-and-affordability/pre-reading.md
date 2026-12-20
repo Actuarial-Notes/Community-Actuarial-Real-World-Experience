@@ -4,7 +4,7 @@ Read the [list for everyone](../../pre-reading/README.md) first.
 
 ## Start here
 
-- [Flood insurance premiums and affordability in Canada](https://onlinelibrary.wiley.com/doi/10.1111/risa.70305) (Bourdeau-Brien et al., *Risk Analysis*, 2026): the closest model for this project. Note how the premium is built and how affordability is defined. You may need to sign in through McMaster Library.
+- [Designing Flood Insurance to Maximize Public Benefits in High-Risk Areas](https://onlinelibrary.wiley.com/doi/10.1111/risa.70305) (Bourdeau-Brien et al., *Risk Analysis*, 2026): the closest model for this project. Note how the premium is built and how affordability is defined. You may need to sign in through McMaster Library.
 - [Adapting to Rising Flood Risk](https://www.publicsafety.gc.ca/cnt/rsrcs/pblctns/dptng-rsng-fld-rsk-2022/index-en.aspx) (Task Force on Flood Insurance and Relocation, 2022): the costing assumptions and the range of loadings.
 - [Protect Your Home from Basement Flooding](https://issuu.com/iclr/docs/basementfloodbooklet) (Institute for Catastrophic Loss Reduction, 2012): how water gets into a basement.
 
