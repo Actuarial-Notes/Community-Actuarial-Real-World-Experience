@@ -1,5 +1,7 @@
 # Meeting — City of Hamilton: OCCI and CityLAB Hamilton
 
+> **Background document, August 2026.** CARE is no longer a case competition. For the current projects, start with the [README](./README.md).
+
 **Date:** 10 August 2026
 **Subject:** CARE 2027 project partnership and City data requirements
 **From our side:** Actuarial Notes / McMaster SCEC (CARE organisers)
@@ -8,7 +10,7 @@
 
 | Name | Organisation | Why they're here |
 |---|---|---|
-| *(confirm — likely Trevor Imhoff, Senior Project Manager)* | Office of Climate Change Initiatives (OCCI), City of Hamilton | Topic direction, city endorsement, introductions to the divisions that actually hold the data |
+| *(confirm)* | Office of Climate Change Initiatives (OCCI), City of Hamilton | Topic direction, city endorsement, introductions to the divisions that actually hold the data |
 | *(confirm)* | CityLAB Hamilton | The City's existing channel for student–municipal projects; owns the process we may want to run through |
 
 ---
@@ -191,7 +193,7 @@ We would rather be useful than tidy. Hamilton's adaptation plan names several pr
 - [Case Study Instructions](./Case%20Study%20Instructions.md) — the three-part structure
 - [OCCI Briefing — Data Sources for Flood Risk](./OCCI%20Briefing%20-%20Data%20Sources%20for%20Flood%20Risk.md) — the follow-up briefing sent to the City, mapping data holdings to the V2 challenge questions and the Adaptation Plan
 - [Data Sources](./Data%20Sources.md) — full catalogue; §1.14 and §4.2 cover the City-held pluvial models, §4.7–4.8 the free-data fallback path
-- [Stakeholders and Contacts](./Stakeholders%20and%20Contacts.md) — wider partner map
+- [Stakeholders](./Stakeholders%20and%20Contacts.md) — wider partner map
 
 **City of Hamilton**
 - [Office of Climate Change Initiatives](https://www.hamilton.ca/home-neighbourhood/environmental-stewardship/environmental-plans-strategies/hamiltons-climate-8)

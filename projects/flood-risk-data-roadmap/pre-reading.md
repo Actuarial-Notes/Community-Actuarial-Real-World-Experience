@@ -16,7 +16,7 @@ Read the [list for everyone](../../pre-reading/README.md) first.
 
 ## Going deeper
 
-- [Policy brief on flood risk](https://uwaterloo.ca/climate-institute/sites/default/files/uploads/documents/2026_policy-brief_thistlethwaite.henstra_aoda-compliant.pdf) (Thistlethwaite and Henstra, University of Waterloo, 2026)
+- [Toward a Canadian Climate Risk Data Commons](https://uwaterloo.ca/climate-institute/sites/default/files/uploads/documents/2026_policy-brief_thistlethwaite.henstra_aoda-compliant.pdf) (Waterloo Climate Institute, 2026): the case for sharing risk data across governments and insurers.
 - [Considerations for a national flood insurance program in Canada](https://www.cia-ica.ca/news/considerations-for-a-national-flood-insurance-program-in-canada/) (Canadian Institute of Actuaries, 2023)
 - [National Adaptation Strategy](https://www.canada.ca/en/services/environment/weather/climatechange/climate-plan/national-adaptation-strategy.html) (Canada)
 - [ISO 37123, indicators for resilient cities](https://www.iso.org/standard/70428.html): the summary page is free; the standard is not.

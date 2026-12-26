@@ -1,10 +1,12 @@
 # Briefing — Data Sources for Hamilton's Flood Risk Questions
 
+> **Background document, August 2026.** CARE is no longer a case competition. For the current projects, start with the [README](./README.md).
+
 **For:** Office of Climate Change Initiatives (OCCI), City of Hamilton — copied to CityLAB Hamilton
 **From:** CARE (Community Actuarial Real-World Experience) — McMaster SCEC and Actuarial Notes
 **Date:** 11 August 2026
 **Follow-up to:** the 10 August 2026 meeting ([notes](./Meeting%202026-08-10%20-%20City%20of%20Hamilton%20(OCCI%20and%20CityLAB).md))
-**Companion to:** [Challenge Proposal V2](#) · [Data Sources](./Data%20Sources.md) (the full technical catalogue) · [Case Study Instructions](./Case%20Study%20Instructions.md)
+**Companion to:** Challenge Proposal V2 · [Data Sources](./Data%20Sources.md) (the full technical catalogue) · [Case Study Instructions](./Case%20Study%20Instructions.md)
 
 ---
 
@@ -476,7 +478,7 @@ Assembled from public sources and the meeting; each should be confirmed before i
 - [Data Sources](./Data%20Sources.md) — the full technical catalogue, with §4 as the modelling-view register
 - [Case Study Instructions](./Case%20Study%20Instructions.md)
 - [Meeting notes, 10 August 2026](./Meeting%202026-08-10%20-%20City%20of%20Hamilton%20(OCCI%20and%20CityLAB).md)
-- [Stakeholders and Contacts](./Stakeholders%20and%20Contacts.md)
+- [Stakeholders](./Stakeholders%20and%20Contacts.md)
 
 ---
 

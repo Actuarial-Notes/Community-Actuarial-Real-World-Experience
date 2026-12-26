@@ -1,5 +1,7 @@
 # Data Sources — CARE 2027 Flood Risk Assessment, Hamilton, Ontario
 
+> **Background document, August 2026.** CARE is no longer a case competition. For the current projects, start with the [README](./README.md).
+
 This document catalogues and evaluates data sources relevant to all three parts of the CARE 2027 Hamilton flood case study:
 
 - **Part 1 — Topology and Physics of Flooding:** elevation, precipitation, hydrology, land/soil, and water-level data to model flood extent, depth, and flow.
@@ -98,10 +100,10 @@ The document is organised **by case-study part** (Parts 1–3 below), which foll
 
 ### 1.8 Hamilton Conservation Authority — Open Data Hub
 - **Access / Cost:** **Free / open** (CSV, KML, GeoJSON, GeoTIFF; WMS/WFS APIs).
-- **Coverage:** Watershed boundaries, stream networks, elevation, land cover, and floodplain mapping for **Spencer Creek, Red Hill Creek**, Chedoke, Borer's Creek, etc. — the exact local watersheds the case study highlights.
+- **Coverage:** Watershed boundaries, stream networks, elevation, and land cover for **Spencer Creek, Red Hill Creek**, Chedoke, Borer's Creek, etc. — the exact local watersheds the case study highlights.
 - **Relevance:** The single most Hamilton-specific hydrology source — regulatory floodplains, subwatershed studies, and stream data for calibrating the physical model.
 - **Strengths:** Free, hyper-local, multi-format, API access, authoritative for Hamilton watersheds.
-- **Limitations:** Resolution/recency varies by watershed; some studies are PDF-only.
+- **Limitations:** Floodplain mapping is not on the open hub and must be requested; the Regulated Areas layer is not a substitute for a floodplain. Resolution/recency varies by watershed; some studies are PDF-only.
 - **Links:** https://conservationhamilton.ca · https://hca-open-data-camaps.hub.arcgis.com
 
 ### 1.9 Lake Ontario Water Levels — IJC / DFO-CHS / NOAA

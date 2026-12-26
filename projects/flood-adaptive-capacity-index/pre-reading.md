@@ -21,7 +21,7 @@ Read the [list for everyone](../../pre-reading/README.md) first.
 ## Comparable tools
 
 - [Social vulnerability index for flooding](https://uwaterloo.ca/partners-for-action/current-projects/inclusive-resilience-social-vulnerability-index-sovi) (Partners for Action, University of Waterloo)
-- [National Risk Index](https://hazards.fema.gov/nri/) (FEMA, United States)
+- [National Risk Index](https://www.fema.gov/flood-maps/products-tools/national-risk-index) (FEMA, United States): its data now sits in the Resilience Analysis and Planning Tool.
 - [Climate Just](https://www.climatejust.org.uk/) (United Kingdom)
 
 ## Question to think about
